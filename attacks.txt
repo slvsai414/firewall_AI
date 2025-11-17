@@ -1,0 +1,23 @@
+To test DDOS Attacks
+
+sudo hping3 --flood --rand-source --icmp 172.20.10.3
+
+
+
+
+To simulate the unauthorized attacks
+nmap -p 22,3389,3306 <TARGET_IP>
+
+
+
+##enable the ssh ports:
+step1: Get-WindowsCapability -Online | Where-Object Name -like 'OpenSSH*'
+
+#if not present install 
+step2: Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+
+step3: Start-Service sshd
+cli: Set-Service -Name sshd -StartupType Automatic
+
+step4:
+cli: New-NetFirewallRule -Name "OpenSSH" -DisplayName "OpenSSH Server" -Enabled True -Direction Inbound -Protocol TCP -Action Allow -LocalPort 22

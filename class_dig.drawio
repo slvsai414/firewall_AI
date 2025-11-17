@@ -1,0 +1,55 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Network Anomaly Detection System" id="diagram1">
+    <mxGraphModel dx="827" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="main" value="MainController&#xa;+ run(): void" style="shape=swimlane;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="200" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="traffic" value="TrafficCapturer&#xa;+ capture_traffic(packet_count: int = 1000): List" style="shape=swimlane;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="150" width="220" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sniffer" value="PacketSniffer&#xa;+ packet_callback(packet): List" style="shape=swimlane;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="300" width="200" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="preprocessor" value="DataPreprocessor&#xa;+ preprocess_data(packets: List): DataFrame" style="shape=swimlane;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="300" width="240" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="detector" value="AnomalyDetector&#xa;- model: IsolationForest&#xa;+ train_anomaly_detector(data: DataFrame): IsolationForest&#xa;+ detect_anomalies(model: IsolationForest, data: DataFrame): DataFrame" style="shape=swimlane;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="150" width="300" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c1" value="starts capture" style="endArrow=block;html=1;" edge="1" parent="1" source="main" target="traffic">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c2" value="preprocesses packets" style="endArrow=block;html=1;" edge="1" parent="1" source="main" target="preprocessor">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c3" value="trains &amp; detects" style="endArrow=block;html=1;" edge="1" parent="1" source="main" target="detector">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c4" value="uses packet_callback" style="endArrow=block;html=1;" edge="1" parent="1" source="traffic" target="sniffer">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c5" value="calls" style="endArrow=block;html=1;" edge="1" parent="1" source="traffic" target="sniffer">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c6" value="uses data" style="endArrow=block;html=1;" edge="1" parent="1" source="preprocessor" target="detector">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

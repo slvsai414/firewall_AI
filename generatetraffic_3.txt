@@ -1,0 +1,391 @@
+import random
+import time
+
+# Simulated Threat Intelligence Database
+THREAT_INTELLIGENCE_DB = ["DDoS Attack", "Malware", "Unauthorized Access", "Phishing"]
+
+# Function to simulate IoT device data collection
+def collect_iot_data():
+    try:
+        data = {"device_id": random.randint(1, 100), "traffic": random.randint(10, 1000), "status": "active"}
+        return data
+    except Exception as e:
+        print(f"[ERROR] Failed to collect IoT data: {e}")
+        return None
+
+# Function for AI-based Threat Detection
+def ai_threat_detection(data):
+    try:
+        if data is None:
+            raise ValueError("No IoT data received.")
+
+        # Simulate anomaly detection (Randomly flag 10% as threats)
+        is_threat = random.random() < 0.1
+        detected_threat = random.choice(THREAT_INTELLIGENCE_DB) if is_threat else "No Threat"
+
+        return detected_threat
+    except Exception as e:
+        print(f"[ERROR] AI Threat Detection failed: {e}")
+        return "Error"
+
+# Function to check Threat Intelligence Database
+def check_threat_intelligence(threat):
+    try:
+        if threat in THREAT_INTELLIGENCE_DB:
+            return True
+        return False
+    except Exception as e:
+        print(f"[ERROR] Failed to check Threat Intelligence Database: {e}")
+        return False
+
+# Function for Security Operations Center (SOC) Response
+def security_operations_center(threat_detected):
+    try:
+        if threat_detected in THREAT_INTELLIGENCE_DB:
+
+            print(f"[ALERT] Threat detected: {threat_detected}. Taking action...")
+            action = random.choice(["Block IP", "Isolate Device", "Monitor Traffic", "Send Alert"])
+            print(f"[SOC ACTION] Executing: {action}")
+        else:
+            print("[INFO] No security threats detected.")
+    except Exception as e:
+        print(f"[ERROR] Security Operations Center failed: {e}")
+
+# Function for City Administration Monitoring
+def city_administration_dashboard():
+    try:
+        print("[CITY ADMIN] Monitoring security alerts in real-time...")
+    except Exception as e:
+        print(f"[ERROR] Admin Dashboard failed: {e}")
+
+# Main Execution Loop
+def run_cybersecurity_system():
+    try:
+        print("🚀 Smart City Cybersecurity System Initializing...\n")
+        while True:
+            iot_data = collect_iot_data()
+            threat_detected = ai_threat_detection(iot_data)
+            is_known_threat = check_threat_intelligence(threat_detected)
+
+            security_operations_center(threat_detected)
+
+            city_administration_dashboard()
+
+            print("-" * 50)
+            time.sleep(5)  # Simulating real-time execution every 3 seconds
+    except KeyboardInterrupt:
+        print("\n[INFO] Cybersecurity System Shutting Down...")
+    except Exception as e:
+        print(f"[ERROR] System encountered a critical error: {e}")
+
+# Run the system
+run_cybersecurity_system()
+
+#==========================================2code==========================================================================
+
+# import scapy.all as scapy
+# import socket
+# from collections import defaultdict
+
+# # Get the system's IP address dynamically
+# def get_my_ip():
+#     try:
+#         hostname = socket.gethostname()
+#         ip_address = socket.gethostbyname(hostname)
+#         return ip_address
+#     except Exception as e:
+#         print(f"[ERROR] Unable to get system IP: {e}")
+#         return None
+
+# MY_IP = get_my_ip()
+# if not MY_IP:
+#     print("[ERROR] Could not determine system IP. Exiting...")
+#     exit()
+
+# # ✅ Define known IPs to avoid false positives
+# known_ips = set()  # Add legitimate IPs here
+
+# # Threat Intelligence Database
+# THREAT_PATTERNS = {
+#     "DDoS": lambda p: p[scapy.IP].dst == MY_IP and p[scapy.IP].src not in known_ips and p[scapy.TCP].sport > 1024,
+#     "Unauthorized Access": lambda p: p[scapy.IP].dst == MY_IP and p[scapy.TCP].dport in [22, 3389, 3306],  # SSH, RDP, MySQL
+#     "Malware Signature": lambda p: b"malicious" in bytes(p[scapy.Raw].load) if p.haslayer(scapy.Raw) else False
+# }
+
+# # Dictionary to track attack attempts
+# attack_counts = defaultdict(int)
+
+# # Function to analyze live packets
+# def detect_attacks(packet):
+#     try:
+#         if scapy.IP in packet and scapy.TCP in packet:
+#             src_ip = packet[scapy.IP].src
+#             dst_ip = packet[scapy.IP].dst
+#             dport = packet[scapy.TCP].dport
+
+#             # Check for known attack patterns
+#             for attack_type, condition in THREAT_PATTERNS.items():
+#                 if condition(packet):
+#                     attack_counts[src_ip] += 1
+#                     print(f"\n🚨 [ALERT] {attack_type} Detected!")
+#                     print(f"🔴 Source IP: {src_ip}")
+#                     print(f"🛑 Destination IP: {dst_ip} (Your System)")
+#                     print(f"⚠️ Attack Count: {attack_counts[src_ip]}")
+#                     print(f"📦 Packet Info: {packet.summary()}\n")
+
+#                     # If attack count exceeds 10, block the IP
+#                     if attack_counts[src_ip] > 10:
+#                         print(f"⛔ Blocking IP: {src_ip} (Potential attack source)\n")
+
+#     except Exception as e:
+#         print(f"[ERROR] Packet analysis failed: {e}")
+
+# # Function to start real-time monitoring
+# def monitor_network():
+#     print(f"\n🔍 [INFO] Monitoring traffic to {MY_IP} for real threats...\n")
+#     scapy.sniff(filter="ip", prn=detect_attacks, store=False, iface="Intel(R) Wireless-AC 9560 160MHz")
+
+
+# # Start network monitoring
+# monitor_network()
+
+
+# ===========================================================3rd Code==================================================
+
+
+# import scapy.all as scapy
+# from scapy.all import IP
+# import threading
+# import time
+# import joblib
+# import os
+# import pandas as pd
+# from collections import defaultdict
+# from sklearn.ensemble import IsolationForest
+
+# # Network monitoring settings
+# DATA_FILE = "network_traffic.csv"
+# MODEL_FILE = "cyber_model.pkl"
+# ATTACK_THRESHOLD = 10
+# TIME_WINDOW = 10  # seconds
+# BLOCK_THRESHOLD = 15  # Immediate block threshold for DDoS
+# LOG_FILE = "attack_logs.txt"
+# INTERFACE = "Software Loopback Interface 1"
+
+# # Dictionary to track packet counts per IP with timestamps
+# ip_packet_data = defaultdict(list)
+
+# # Ensure CSV has headers
+# def initialize_csv():
+#     if not os.path.exists(DATA_FILE):
+#         with open(DATA_FILE, "w") as file:
+#             file.write("PacketSize,Protocol,TTL,SrcIP,DstIP\n")
+
+# initialize_csv()
+
+# # Function to log attack events
+# def log_attack(src_ip, dst_ip, message):
+#     log_message = f"{time.ctime()} - {message} | From: {src_ip} → To: {dst_ip}"
+#     with open(LOG_FILE, "a", encoding="utf-8") as log:
+#         log.write(log_message + "\n")
+#     print(log_message)
+
+# # Function to capture and store network traffic
+# def capture_network_data(packet):
+#     if packet.haslayer(scapy.IP):
+#         src_ip = packet[scapy.IP].src
+#         dst_ip = packet[scapy.IP].dst
+#         packet_size = len(packet)
+#         protocol = packet.proto
+#         ttl = packet[scapy.IP].ttl
+
+#         with open(DATA_FILE, "a") as file:
+#             file.write(f"{packet_size},{protocol},{ttl},{src_ip},{dst_ip}\n")
+
+# # Function to train the AI model
+# def train_model():
+#     if os.path.exists(DATA_FILE):
+#         df = pd.read_csv(DATA_FILE)
+#         if df.empty:
+#             print("No valid data found for training.")
+#             return
+        
+#         df["SrcIP"] = df["SrcIP"].apply(lambda ip: sum(int(x) << (8 * i) for i, x in enumerate(reversed(ip.split(".")))))
+#         df["DstIP"] = df["DstIP"].apply(lambda ip: sum(int(x) << (8 * i) for i, x in enumerate(reversed(ip.split(".")))))
+
+#         model = IsolationForest(contamination=0.1)
+#         model.fit(df.drop(columns=["SrcIP", "DstIP"]))
+#         joblib.dump(model, MODEL_FILE)
+#         print("Model trained and saved!")
+#     else:
+#         print("No network data available for training.")
+
+# # Load or train the AI model
+# if os.path.exists(MODEL_FILE):
+#     model = joblib.load(MODEL_FILE)
+# else:
+#     train_model()
+#     model = joblib.load(MODEL_FILE) if os.path.exists(MODEL_FILE) else None
+
+# # Function to detect and respond to attacks
+# def detect_attack(packet):
+#     if packet.haslayer(scapy.IP) and model:
+#         src_ip = packet[scapy.IP].src
+#         dst_ip = packet[scapy.IP].dst
+#         packet_size = len(packet)
+#         protocol = packet.proto
+#         ttl = packet[scapy.IP].ttl
+#         current_time = time.time()
+
+#         # Track packet timestamps
+#         ip_packet_data[src_ip].append(current_time)
+#         ip_packet_data[src_ip] = [t for t in ip_packet_data[src_ip] if current_time - t <= TIME_WINDOW]
+
+#         # Convert IPs to numeric for ML model
+#         data = pd.DataFrame([[packet_size, protocol, ttl, 
+#                               sum(int(x) << (8 * i) for i, x in enumerate(reversed(src_ip.split(".")))), 
+#                               sum(int(x) << (8 * i) for i, x in enumerate(reversed(dst_ip.split("."))))]],
+#                               columns=["PacketSize", "Protocol", "TTL", "SrcIP", "DstIP"])
+        
+#         prediction = model.predict(data)
+#         common_protocols = {0,1,2,6,17,47,50,51,88,89,115}
+
+#         if protocol not in common_protocols:  # Check for uncommon protocols
+#             log_attack(src_ip, dst_ip, "🚨 Uncommon Protocol detected!")
+
+#         if prediction[0] == -1:  # Attack detected
+#             if ttl < 10 or ttl > 200:
+#                 log_attack(src_ip, dst_ip, "⚠️ Malware Attack detected!")
+#             elif len(ip_packet_data[src_ip]) > BLOCK_THRESHOLD:
+#                 log_attack(src_ip, dst_ip, "🚨 DDoS Attack detected!")
+#             else:
+#                 log_attack(src_ip, dst_ip, "🔴 Suspicious activity detected!")
+
+# # Start monitoring
+# print("Capturing network traffic for training...")
+# threading.Thread(target=lambda: scapy.sniff(iface=INTERFACE, prn=capture_network_data, store=False)).start()
+
+# print("Monitoring network for cyber threats...")
+# threading.Thread(target=lambda: scapy.sniff(iface=INTERFACE, prn=detect_attack, store=False)).start()
+
+
+#=============================================================================================5th code==========================================================================================================================
+
+# import scapy.all as scapy
+# from scapy.all import IP
+# import threading
+# import time
+# import joblib
+# import os
+# import pandas as pd
+# from collections import defaultdict
+# from sklearn.ensemble import IsolationForest
+# import subprocess
+
+# # Network monitoring settings
+# PCAP_FILE = "iot23.pcap"
+# CSV_FILE = "iot23_dataset.csv"
+# MODEL_FILE = "cyber_model.pkl"
+# ATTACK_THRESHOLD = 10
+# TIME_WINDOW = 10  # seconds
+# BLOCK_THRESHOLD = 15  # Immediate block threshold for DDoS
+# LOG_FILE = "attack_logs.txt"
+
+# # Dictionary to track packet counts per IP with timestamps
+# ip_packet_data = defaultdict(list)
+
+# # Function to log attack events
+# def log_attack(src_ip, dst_ip, message):
+#     log_message = f"{time.ctime()} - {message} | From: {src_ip} → To: {dst_ip}"
+#     with open(LOG_FILE, "a", encoding="utf-8") as log:
+#         log.write(log_message + "\n")
+#     print(log_message)
+
+# # Function to process PCAP file and convert to CSV
+# def process_pcap():
+#     if os.path.exists(CSV_FILE):  # If CSV already exists, skip processing
+#         print("✅ CSV file already exists. Skipping PCAP processing.")
+#         return
+    
+#     print("📡 Processing PCAP file...")
+
+#     packet_data = []
+#     packets = scapy.rdpcap(PCAP_FILE)
+
+#     for packet in packets:
+#         if packet.haslayer(scapy.IP):
+#             src_ip = packet[scapy.IP].src
+#             dst_ip = packet[scapy.IP].dst
+#             packet_size = len(packet)
+#             protocol = packet[scapy.IP].proto
+#             ttl = packet[scapy.IP].ttl
+
+#             packet_data.append([packet_size, protocol, ttl, src_ip, dst_ip])
+
+#     df = pd.DataFrame(packet_data, columns=["PacketSize", "Protocol", "TTL", "SrcIP", "DstIP"])
+#     df.to_csv(CSV_FILE, index=False)
+#     print(f"✅ Processed data saved to {CSV_FILE}")
+
+# # Function to train the AI model
+# def train_model():
+#     if not os.path.exists(CSV_FILE):
+#         print("❌ No dataset available! Run process_pcap() first.")
+#         return
+
+#     df = pd.read_csv(CSV_FILE)
+#     df["SrcIP"] = df["SrcIP"].apply(lambda ip: sum(int(x) << (8 * i) for i, x in enumerate(reversed(ip.split(".")))))
+#     df["DstIP"] = df["DstIP"].apply(lambda ip: sum(int(x) << (8 * i) for i, x in enumerate(reversed(ip.split(".")))))
+
+#     model = IsolationForest(contamination=0.1)
+#     model.fit(df)
+#     joblib.dump(model, MODEL_FILE)
+#     print("✅ Model trained and saved!")
+
+# # Load AI model
+# if not os.path.exists(MODEL_FILE):
+#     process_pcap()
+#     train_model()
+
+# model = joblib.load(MODEL_FILE) if os.path.exists(MODEL_FILE) else None
+
+# # Function to detect and respond to attacks
+# def detect_attack(packet):
+#     if packet.haslayer(scapy.IP) and model:
+#         src_ip = packet[scapy.IP].src
+#         dst_ip = packet[scapy.IP].dst
+#         packet_size = len(packet)
+#         protocol = packet.proto
+#         ttl = packet[scapy.IP].ttl
+#         current_time = time.time()
+
+#         # Add packet timestamp
+#         ip_packet_data[src_ip].append(current_time)
+#         ip_packet_data[src_ip] = [t for t in ip_packet_data[src_ip] if current_time - t <= TIME_WINDOW]
+
+#         # Convert IP to numeric for ML model
+#         data = pd.DataFrame([[packet_size, protocol, ttl, 
+#                               sum(int(x) << (8 * i) for i, x in enumerate(reversed(src_ip.split(".")))), 
+#                               sum(int(x) << (8 * i) for i, x in enumerate(reversed(dst_ip.split("."))))]],
+#                               columns=["PacketSize", "Protocol", "TTL", "SrcIP", "DstIP"])
+        
+#         prediction = model.predict(data)
+
+#         if len(ip_packet_data[src_ip]) > BLOCK_THRESHOLD:
+#             log_attack(src_ip, dst_ip, f"🚨 DDoS Attack detected!")
+#             return
+
+#         common_protocols = [1, 6, 17]  # ICMP, TCP, UDP
+#         if protocol not in common_protocols:
+#             log_attack(src_ip, dst_ip, f"❌ Unauthorized Protocol detected!")
+
+#         if prediction[0] == -1:
+#             if ttl < 10 or ttl > 200:
+#                 log_attack(src_ip, dst_ip, f"⚠️ Malware Attack detected!")
+#             else:
+#                 log_attack(src_ip, dst_ip, f"🔴 Suspicious activity detected!")
+
+# # Start monitoring
+# INTERFACE = "Software Loopback Interface 1"
+
+# print("📡 Capturing network traffic for training...")
+# threading.Thread(target=lambda: scapy.sniff(iface=INTERFACE, prn=detect_attack, store=False)).start()
